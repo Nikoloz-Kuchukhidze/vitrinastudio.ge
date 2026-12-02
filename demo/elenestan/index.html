@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Elenestan · Sololaki Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@600;800&family=Noto+Sans+Georgian:wght@400;600;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.demo { background: #111; color: #eee; font-size: 13px; text-align: center; padding: 8px 16px; font-family: "Noto Sans Georgian", "Noto Sans", sans-serif; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 18px 0; }
+.langs { display: flex; gap: 4px; }
+.langs button { font: 600 13px var(--body); background: transparent; color: inherit; border: 1px solid currentColor; opacity: .7; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.langs button[aria-pressed="true"] { opacity: 1; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+section { padding: 60px 0; }
+h2 { font-family: var(--display); font-size: clamp(26px, 3.6vw, 38px); line-height: 1.15; margin: 0 0 24px; text-wrap: balance; }
+.kick { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+.book { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: start; }
+.book .lead { color: var(--muted); margin: 0; max-width: 28em; }
+.card { background: var(--card); color: var(--card-ink); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: grid; gap: 18px; }
+.card fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+.card legend { font-weight: 700; font-size: 14.5px; margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label { position: relative; }
+.chips input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.chips span { display: inline-block; padding: 9px 15px; border-radius: var(--chip-radius); border: 1px solid var(--line); font-size: 14.5px; cursor: pointer; background: transparent; }
+.chips input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chips input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.card input[type=text] { font: inherit; font-size: 16px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: inherit; width: 100%; }
+.send { display: inline-flex; justify-content: center; align-items: center; background: var(--accent); color: var(--on-accent); text-decoration: none; padding: 14px 20px; border-radius: var(--btn-radius); font-weight: 700; border: 0; }
+.ghost { display: inline-flex; justify-content: center; align-items: center; border: 2px solid currentColor; text-decoration: none; padding: 12px 18px; border-radius: var(--btn-radius); font-weight: 700; }
+.preview { font-size: 13.5px; opacity: .8; border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; white-space: pre-line; }
+.visit { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+td { padding: 7px 0; border-bottom: 1px solid var(--line); }
+td:last-child { text-align: right; }
+tr.today td { font-weight: 700; }
+tr.closed td:last-child { color: var(--muted); }
+.addr .k { font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.addr .v { font-size: 18px; margin-bottom: 14px; }
+footer { padding: 22px 0; font-size: 14px; }
+@media (max-width: 820px) { .book, .visit { grid-template-columns: 1fr; } }
+
+:root { /* Layout idea: old Sololaki — carved wooden balcony lace, wine-dark plum, vinyl record for the Friday music nights. */
+ --bg:#f8f2ee; --ink:#2b1a22; --muted:#6e5560; --accent:#7a2348; --on-accent:#fff; --line:#ead9dd; --card:#fffafa; --card-ink:#2b1a22;
+ --radius:10px; --chip-radius:999px; --btn-radius:999px; --display:"Noto Serif Georgian",serif; --body:"Noto Sans Georgian",sans-serif; color-scheme:light; }
+header.hd { background:#2b1a22; color:#f8f2ee; position:relative; overflow:hidden; border-bottom:16px solid; border-image:repeating-linear-gradient(90deg,#7a2348 0 10px,#2b1a22 10px 14px,#c9a46a 14px 18px,#2b1a22 18px 22px) 16; }
+.vinyl { position:absolute; right:5%; top:80px; width:230px; height:230px; border-radius:50%; background:repeating-radial-gradient(circle,#111 0 3px,#222 3px 6px); box-shadow:0 0 0 6px #3a2530; }
+.vinyl::after { content:""; position:absolute; inset:38%; border-radius:50%; background:#7a2348; box-shadow:inset 0 0 0 10px #c9a46a; }
+.brand { font-family:"Noto Serif Georgian",serif; font-weight:800; font-size:24px; text-decoration:none; letter-spacing:.03em; }
+.hero .kick { color:#c9a46a; } .hero p { color:#e5d6dc; } .hero .ghost { color:#f8f2ee; }
+.hd .langs button[aria-pressed="true"]{ background:#c9a46a; color:#2b1a22; border-color:#c9a46a; }
+footer { background:#2b1a22; color:#e5d6dc; }
+
+.hero { padding:30px 0 90px; max-width:620px; position:relative; z-index:1; }
+.hero h1 { font-family:var(--display); font-weight:800; font-size:clamp(34px,5.2vw,56px); line-height:1.06; margin:0 0 16px; text-wrap:balance; }
+.hero p { font-size:18.5px; margin:0 0 22px; }
+.c3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.c3 div { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px; }
+.c3 b { display:block; font-family:var(--display); font-size:21px; margin-bottom:6px; } .c3 span { color:var(--muted); font-size:15.5px; }
+.pills { display:flex; flex-wrap:wrap; gap:10px; } .pills span { border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 16px; font-weight:600; color:#222; }
+@media (max-width:820px){ .c3{ grid-template-columns:1fr; } .deco{ display:none !important; } }
+
+</style>
+</head>
+<body>
+<div class="demo" data-i="demo"></div>
+<header class="hd"><div class="wrap" style="position:relative"><div class="top"><a class="brand" href="#">Elenestan</a><div class="langs" role="group" aria-label="Language"><button data-l="ka" aria-pressed="true">ქარ</button><button data-l="en" aria-pressed="false">EN</button><button data-l="ru" aria-pressed="false">RU</button></div></div>
+<div class="hero"><p class="kick" data-i="hK"></p><h1 data-i="h1"></h1><p data-i="lead"></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="send" href="#book" data-i="cta"></a><a class="ghost" href="tel:+995599507775" data-i="call"></a></div></div><div class="vinyl deco" aria-hidden="true"></div></div></header>
+<main class="wrap"><section><p class="kick" data-i="cK"></p><h2 data-i="cH"></h2><div class="c3"><div><b data-i="c1"></b><span data-i="c1d"></span></div><div><b data-i="c2"></b><span data-i="c2d"></span></div><div><b data-i="c3"></b><span data-i="c3d"></span></div></div></section><section id="book"><div class="book"><div><p class="kick" data-i="bK"></p><h2 data-i="bH"></h2><p class="lead" data-i="bLead"></p></div>
+<form class="card" onsubmit="return false"><fieldset><legend data-i="q1"></legend><div class="chips" id="what"></div></fieldset><fieldset><legend data-i="q2"></legend><div class="chips" id="ppl"></div></fieldset><fieldset><legend data-i="q3"></legend><div class="chips" id="when"></div></fieldset><fieldset><legend><label for="nm" data-i="q4"></label></legend><input type="text" id="nm"></fieldset>
+<div class="preview" id="pv" aria-live="polite"></div><a class="send" id="go" href="#" target="_blank" rel="noopener" data-i="send"></a></form></div></section><section><h2 data-i="visitH"></h2><div class="visit"><div class="addr"><div class="k" data-i="whenK"></div><div class="v" data-i="whenV"></div></div><div class="addr"><div class="k" data-i="addrK"></div><div class="v" data-i="addr"></div><div class="k" data-i="phoneK"></div><div class="v">+995 599 50 77 75</div>
+<a class="ghost" href="https://www.google.com/maps/search/?api=1&query=Elenestan+7+Giga+Lortkipanidze+Tbilisi" target="_blank" rel="noopener" data-i="map"></a></div></div></section></main><footer><div class="wrap" data-i="foot"></div></footer>
+<script>
+const PHONE = "995599507775";
+const T = {ka:{days:["ორშაბათი","სამშაბათი","ოთხშაბათი","ხუთშაბათი","პარასკევი","შაბათი","კვირა"], closed:"დაკეტილია", allday:"24 საათი",visitH:"როდის და სად", addrK:"მისამართი", phoneK:"ტელეფონი", map:"რუკაზე ნახვა", send:"გაგზავნა WhatsApp-ში", q4:"სახელი",demo:"დემო: მომზადებულია ელენესტანისთვის Vitrina Studio-ს მიერ. ეს ოფიციალური საიტი არ არის.",
+ hK:"სოლოლაკი · გიგა ლორთქიფანიძის 7", h1:"ქართული კერძები თანამედროვე ხელწერით, სოლოლაკის გულში", lead:"პატარა საოჯახო რესტორანი, სადაც დიასახლისი-შეფი ტრადიციულ კერძებსაც და საკუთარ საავტორო რეცეპტებსაც გთავაზობთ.",
+ cta:"მაგიდის დაჯავშნა", call:"დარეკვა",
+ cK:"რესტორანი", cH:"რას ნახავთ", c1:"საავტორო კერძები", c1d:"ტრადიცია თანამედროვე მიწოდებით.", c2:"მცირე მარნების ღვინო", c2d:"მათ შორის იშვიათი ჯიშები, ასევე ქართული ლუდი და ჭაჭა.", c3:"მუსიკალური საღამოები", c3d:"პარასკევს და შაბათს: ქალაქური სიმღერებიდან 80-იანების ჰიტებამდე.",
+ bK:"დაჯავშნა", bH:"დაჯავშნე მაგიდა", bLead:"აირჩიე, რისთვის მოდიხარ, რამდენი ხართ და როდის. WhatsApp-ში მზა შეტყობინება გაიხსნება.",
+ q1:"რისთვის?", q2:"რამდენი ხართ?", q3:"როდის?",
+ what:["სადილი","ვახშამი","მუსიკალური საღამო"], ppl:["2","3–4","5–8","9+"], when:["დღეს","პარასკევს","შაბათს"],
+ msg:(a,b,c,n)=>`გამარჯობა! მინდა მაგიდის დაჯავშნა: ${a.toLowerCase()}, ${b} ადამიანი, ${c.toLowerCase()}.${n?" სახელი: "+n+".":""}`,
+ whenK:"ადგილი", whenV:"ღია ტერასა თბილ ამინდში", addr:"გიგა ლორთქიფანიძის ქ. 7, თბილისი", foot:"ელენესტანი · დემო საიტი"},
+en:{days:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], closed:"Closed", allday:"Open 24 hours",visitH:"When and where", addrK:"Address", phoneK:"Phone", map:"Open in Maps", send:"Send on WhatsApp", q4:"Name",demo:"Demo prepared for Elenestan by Vitrina Studio. This is not the official website.",
+ hK:"Sololaki · 7 Giga Lortkipanidze St", h1:"Georgian food with a modern touch, in the heart of Sololaki", lead:"A small family restaurant where the home-chef hostess serves traditional dishes and her own signature creations.",
+ cta:"Book a table", call:"Call",
+ cK:"Restaurant", cH:"What you'll find", c1:"Signature dishes", c1d:"Tradition, served in a modern way.", c2:"Small-winery wines", c2d:"Including rare varieties, plus Georgian beer and chacha.", c3:"Music nights", c3d:"Fridays and Saturdays: from Tbilisi city songs to 80s hits.",
+ bK:"Booking", bH:"Book a table", bLead:"Choose what for, how many and when. A ready message opens in WhatsApp.",
+ q1:"What for?", q2:"How many?", q3:"When?",
+ what:["Lunch","Dinner","Music night"], ppl:["2","3–4","5–8","9+"], when:["Today","Friday","Saturday"],
+ msg:(a,b,c,n)=>`Hello! I'd like to book a table: ${a.toLowerCase()}, ${b} people, ${c.toLowerCase()}.${n?" Name: "+n+".":""}`,
+ whenK:"Setting", whenV:"Outdoor terrace in warm weather", addr:"7 Giga Lortkipanidze St, Tbilisi", foot:"Elenestan · demo site"},
+ru:{days:["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"], closed:"Выходной", allday:"Круглосуточно",visitH:"Когда и где", addrK:"Адрес", phoneK:"Телефон", map:"Открыть на карте", send:"Отправить в WhatsApp", q4:"Имя",demo:"Демо для Elenestan от Vitrina Studio. Это не официальный сайт.",
+ hK:"Сололаки · ул. Гиги Лорткипанидзе, 7", h1:"Грузинская кухня в современном прочтении, в сердце Сололаки", lead:"Небольшой семейный ресторан, где хозяйка-шеф готовит и традиционные блюда, и свои авторские.",
+ cta:"Забронировать стол", call:"Позвонить",
+ cK:"Ресторан", cH:"Что вас ждёт", c1:"Авторские блюда", c1d:"Традиция в современной подаче.", c2:"Вино малых виноделен", c2d:"В том числе редкие сорта, а также грузинское пиво и чача.", c3:"Музыкальные вечера", c3d:"По пятницам и субботам: от городских песен до хитов 80-х.",
+ bK:"Бронирование", bH:"Забронируйте стол", bLead:"Выберите, на что, сколько вас и когда. В WhatsApp откроется готовое сообщение.",
+ q1:"На что?", q2:"Сколько вас?", q3:"Когда?",
+ what:["Обед","Ужин","Музыкальный вечер"], ppl:["2","3–4","5–8","9+"], when:["Сегодня","В пятницу","В субботу"],
+ msg:(a,b,c,n)=>`Здравствуйте! Хочу забронировать стол: ${a.toLowerCase()}, ${b} чел., ${c.toLowerCase()}.${n?" Имя: "+n+".":""}`,
+ whenK:"Атмосфера", whenV:"Открытая терраса в тёплую погоду", addr:"ул. Гиги Лорткипанидзе, 7, Тбилиси", foot:"Elenestan · демо-сайт"}};
+const HOURS = [null, null, null, null, null, null, null];
+const GROUPS = ["what", "ppl", "when"];
+let L = "ka"; const SEL = {};
+function chips(id, items) {
+  const box = document.getElementById(id); if (!box) return;
+  if (SEL[id] === undefined) SEL[id] = 0;
+  box.innerHTML = items.map((t, i) => `<label><input type="radio" name="${id}" value="${i}" ${i === SEL[id] ? "checked" : ""}><span>${t}</span></label>`).join("");
+  box.querySelectorAll("input").forEach(inp => inp.addEventListener("change", () => { SEL[id] = +inp.value; update(); }));
+}
+function update() {
+  const t = T[L]; const go = document.getElementById("go"); if (!go) return;
+  const vals = GROUPS.map(g => t[g][SEL[g] || 0]);
+  const extra = document.getElementById("nm") ? document.getElementById("nm").value.trim() : "";
+  const text = t.msg(...vals, extra);
+  document.getElementById("pv").textContent = text;
+  go.href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text);
+}
+function setLang(l) {
+  L = l; const t = T[l]; document.documentElement.lang = l;
+  document.querySelectorAll("[data-i]").forEach(el => { const v = t[el.dataset.i]; if (typeof v === "string") el.textContent = v; });
+  GROUPS.forEach(g => chips(g, t[g]));
+  const today = (new Date().getDay() + 6) % 7;
+  const hb = document.getElementById("hours");
+  if (hb) hb.innerHTML = t.days.map((d, i) => `<tr class="${HOURS[i] ? "" : "closed"} ${i === today ? "today" : ""}"><td>${d}</td><td>${HOURS[i] === "24" ? t.allday : (HOURS[i] || t.closed)}</td></tr>`).join("");
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+  if (window.extra) window.extra(t, l);
+  update();
+}
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));
+const nm = document.getElementById("nm"); if (nm) nm.addEventListener("input", update);
+
+setLang("ka");
+</script>
+<script data-goatcounter="https://vitrinastudio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
