@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Light House Orion Georgia Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@600;800&family=Noto+Sans+Georgian:wght@400;600;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.demo { background: #111; color: #eee; font-size: 13px; text-align: center; padding: 8px 16px; font-family: "Noto Sans Georgian", "Noto Sans", sans-serif; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 18px 0; }
+.langs { display: flex; gap: 4px; }
+.langs button { font: 600 13px var(--body); background: transparent; color: inherit; border: 1px solid currentColor; opacity: .7; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.langs button[aria-pressed="true"] { opacity: 1; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+section { padding: 60px 0; }
+h2 { font-family: var(--display); font-size: clamp(26px, 3.6vw, 38px); line-height: 1.15; margin: 0 0 24px; text-wrap: balance; }
+.kick { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+.book { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: start; }
+.book .lead { color: var(--muted); margin: 0; max-width: 28em; }
+.card { background: var(--card); color: var(--card-ink); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: grid; gap: 18px; }
+.card fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+.card legend { font-weight: 700; font-size: 14.5px; margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label { position: relative; }
+.chips input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.chips span { display: inline-block; padding: 9px 15px; border-radius: var(--chip-radius); border: 1px solid var(--line); font-size: 14.5px; cursor: pointer; background: transparent; }
+.chips input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chips input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.card input[type=text] { font: inherit; font-size: 16px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: inherit; width: 100%; }
+.send { display: inline-flex; justify-content: center; align-items: center; background: var(--accent); color: var(--on-accent); text-decoration: none; padding: 14px 20px; border-radius: var(--btn-radius); font-weight: 700; border: 0; }
+.ghost { display: inline-flex; justify-content: center; align-items: center; border: 2px solid currentColor; text-decoration: none; padding: 12px 18px; border-radius: var(--btn-radius); font-weight: 700; }
+.preview { font-size: 13.5px; opacity: .8; border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; white-space: pre-line; }
+.visit { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+td { padding: 7px 0; border-bottom: 1px solid var(--line); }
+td:last-child { text-align: right; }
+tr.today td { font-weight: 700; }
+tr.closed td:last-child { color: var(--muted); }
+.addr .k { font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.addr .v { font-size: 18px; margin-bottom: 14px; }
+footer { padding: 22px 0; font-size: 14px; }
+@media (max-width: 820px) { .book, .visit { grid-template-columns: 1fr; } }
+
+:root { /* Layout idea: a showroom at dusk — deep night-blue walls, warm brass light pooling under a crystal chandelier, Viennese serif elegance. */
+ --bg:#f6f3ee; --ink:#1b1d26; --muted:#5d5f6b; --accent:#9a7432; --on-accent:#fff; --line:#e4ddd0; --card:#fffdf9; --card-ink:#1b1d26;
+ --radius:2px; --chip-radius:2px; --btn-radius:2px; --display:"Noto Serif Georgian",serif; --body:"Noto Sans Georgian",sans-serif; color-scheme:light; }
+header.hd { background:radial-gradient(ellipse 520px 380px at 78% 30%,rgba(255,206,130,.33),transparent 70%),linear-gradient(#12141c,#1d2130); color:#f3efe6; position:relative; overflow:hidden; }
+.chand { position:absolute; right:12%; top:0; width:240px; height:330px; }
+.chand::before { content:""; position:absolute; left:119px; top:0; width:2px; height:90px; background:#c9a45c; }
+.chand .ring { position:absolute; left:20px; top:90px; width:200px; height:46px; border:3px solid #c9a45c; border-radius:50%; }
+.chand i { position:absolute; width:12px; height:30px; background:linear-gradient(#fff8e6,#ffd58a); border-radius:6px 6px 3px 3px; box-shadow:0 0 22px 8px rgba(255,200,110,.45); }
+.chand i:nth-child(2){ left:18px; top:76px } .chand i:nth-child(3){ left:70px; top:64px } .chand i:nth-child(4){ left:158px; top:64px } .chand i:nth-child(5){ left:210px; top:76px } .chand i:nth-child(6){ left:114px; top:58px }
+.chand b { position:absolute; width:8px; height:14px; background:rgba(230,240,255,.85); clip-path:polygon(50% 0,100% 40%,50% 100%,0 40%); }
+.chand b:nth-of-type(1){ left:40px; top:150px } .chand b:nth-of-type(2){ left:80px; top:168px } .chand b:nth-of-type(3){ left:116px; top:176px } .chand b:nth-of-type(4){ left:152px; top:168px } .chand b:nth-of-type(5){ left:192px; top:150px } .chand b:nth-of-type(6){ left:116px; top:204px; height:22px; width:12px }
+.brand { font-family:"Noto Serif Georgian",serif; font-weight:800; font-size:26px; letter-spacing:.32em; text-decoration:none; }
+.hero .kick { color:#d9b46e; } .hero p { color:#d6d2c8; } .hero .ghost { color:#f3efe6; border-color:#d9b46e; } .hero .send { background:#c9a45c; color:#14161e; }
+.hd .langs button { color:#f3efe6; border-color:#4a4f63; } .hd .langs button[aria-pressed="true"]{ background:#c9a45c; color:#14161e; border-color:#c9a45c; }
+.story { display:grid; grid-template-columns:1.4fr 1fr; gap:36px; align-items:start; }
+.story p { color:var(--muted); font-size:17px; }
+.facts { list-style:none; margin:0; padding:0; border-left:2px solid var(--accent); }
+.facts li { padding:12px 0 12px 20px; } .facts b { display:block; font-family:var(--display); font-size:24px; } .facts span { color:var(--muted); }
+.proj { background:#1d2130; color:#efe9dd; padding:40px !important; border-radius:2px; }
+.proj .kick { color:#d9b46e; } .proj p { color:#cfc9bc; font-size:17px; max-width:760px; } .proj .pref { border-left:2px solid #c9a45c; padding-left:16px; font-style:italic; }
+.rooms, .shops { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; } .shops { grid-template-columns:1fr 1fr; }
+.rooms div, .shops div { background:var(--card); border:1px solid var(--line); padding:20px; }
+.rooms b, .shops b { display:block; font-family:var(--display); font-size:19px; margin-bottom:6px; } .rooms span { color:var(--muted); font-size:15px; }
+.shops span { display:block; color:var(--muted); margin-bottom:4px; } .shops a { color:var(--accent); font-weight:600; }
+.social { margin-top:18px; } .social a { color:var(--accent); font-weight:600; }
+footer { background:#12141c; color:#cfc9bc; }
+@media (max-width:820px){ .story, .rooms, .shops { grid-template-columns:1fr; } .proj { padding:26px !important; } }
+
+.hero { padding:30px 0 90px; max-width:620px; position:relative; z-index:1; }
+.hero h1 { font-family:var(--display); font-weight:800; font-size:clamp(34px,5.2vw,56px); line-height:1.06; margin:0 0 16px; text-wrap:balance; }
+.hero p { font-size:18.5px; margin:0 0 22px; }
+.c3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.c3 div { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px; }
+.c3 b { display:block; font-family:var(--display); font-size:21px; margin-bottom:6px; } .c3 span { color:var(--muted); font-size:15.5px; }
+.pills { display:flex; flex-wrap:wrap; gap:10px; } .pills span { border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 16px; font-weight:600; color:#222; }
+@media (max-width:820px){ .c3{ grid-template-columns:1fr; } .deco{ display:none !important; } }
+
+</style>
+</head>
+<body>
+<div class="demo" data-i="demo"></div>
+<header class="hd"><div class="wrap" style="position:relative"><div class="top"><a class="brand" href="#">ORION</a><div class="langs" role="group" aria-label="Language"><button data-l="ka" aria-pressed="true">ქარ</button><button data-l="en" aria-pressed="false">EN</button><button data-l="ru" aria-pressed="false">RU</button></div></div>
+<div class="hero"><p class="kick" data-i="hK"></p><h1 data-i="h1"></h1><p data-i="lead"></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="send" href="#book" data-i="cta"></a><a class="ghost" href="tel:+995588884018" data-i="call"></a></div></div><div class="chand deco" aria-hidden="true"><div class="ring"></div><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b></div></div></header>
+<main class="wrap"><section><p class="kick" data-i="cK"></p><h2 data-i="cH"></h2><div class="c3"><div><b data-i="c1"></b><span data-i="c1d"></span></div><div><b data-i="c2"></b><span data-i="c2d"></span></div><div><b data-i="c3"></b><span data-i="c3d"></span></div><div><b data-i="c4"></b><span data-i="c4d"></span></div><div><b data-i="c5"></b><span data-i="c5d"></span></div><div><b data-i="c6"></b><span data-i="c6d"></span></div></div></section><section class="story"><div><p class="kick" data-i="sK"></p><h2 data-i="sH"></h2><p data-i="s1"></p><p data-i="s2"></p></div>
+<ul class="facts"><li><b data-i="f1"></b><span data-i="f1d"></span></li><li><b data-i="f2"></b><span data-i="f2d"></span></li><li><b data-i="f3"></b><span data-i="f3d"></span></li></ul></section>
+<section class="proj"><p class="kick" data-i="pK"></p><h2 data-i="pH"></h2><p data-i="p1"></p><p class="pref" data-i="p2"></p></section>
+<section><p class="kick" data-i="rK"></p><h2 data-i="rH"></h2><div class="rooms">
+<div><b data-i="r1"></b><span data-i="r1d"></span></div><div><b data-i="r2"></b><span data-i="r2d"></span></div><div><b data-i="r3"></b><span data-i="r3d"></span></div><div><b data-i="r4"></b><span data-i="r4d"></span></div></div></section>
+<section><p class="kick" data-i="shK"></p><h2 data-i="shH"></h2><div class="shops">
+<div><b data-i="t1"></b><span data-i="t1a"></span><span data-i="t1h"></span><a href="https://www.google.com/maps/search/?api=1&query=Orion+Akaki+Beliashvili+169+Tbilisi" target="_blank" rel="noopener" data-i="map"></a></div>
+<div><b data-i="t2"></b><span data-i="t2a"></span><span data-i="t1h"></span><a href="https://www.google.com/maps/search/?api=1&query=18a+Niko+Pirosmani+St+Batumi" target="_blank" rel="noopener" data-i="map"></a></div></div>
+<p class="social"><a href="https://www.instagram.com/lighthouseorion_georgia/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/LightHouseOrion" target="_blank" rel="noopener">Facebook</a> · <a href="mailto:oriontbilisigeorgia@gmail.com">oriontbilisigeorgia@gmail.com</a></p></section><section id="book"><div class="book"><div><p class="kick" data-i="bK"></p><h2 data-i="bH"></h2><p class="lead" data-i="bLead"></p></div>
+<form class="card" onsubmit="return false"><fieldset><legend data-i="q1"></legend><div class="chips" id="what"></div></fieldset><fieldset><legend data-i="q2"></legend><div class="chips" id="ppl"></div></fieldset><fieldset><legend data-i="q3"></legend><div class="chips" id="when"></div></fieldset><fieldset><legend><label for="nm" data-i="q4"></label></legend><input type="text" id="nm"></fieldset>
+<div class="preview" id="pv" aria-live="polite"></div><a class="send" id="go" href="#" target="_blank" rel="noopener" data-i="send"></a></form></div></section><section><h2 data-i="visitH"></h2><div class="visit"><table aria-label="Hours"><tbody id="hours"></tbody></table><div class="addr"><div class="k" data-i="addrK"></div><div class="v" data-i="addr"></div><div class="k" data-i="phoneK"></div><div class="v">+995 588 88 40 18</div>
+<a class="ghost" href="https://www.google.com/maps/search/?api=1&query=Orion+Akaki+Beliashvili+169+Tbilisi" target="_blank" rel="noopener" data-i="map"></a></div></div></section></main><footer><div class="wrap" data-i="foot"></div></footer>
+<script>
+const PHONE = "995588884018";
+const T = {ka:{days:["ორშაბათი","სამშაბათი","ოთხშაბათი","ხუთშაბათი","პარასკევი","შაბათი","კვირა"], closed:"დაკეტილია", allday:"24 საათი",visitH:"როდის და სად", addrK:"მისამართი", phoneK:"ტელეფონი", map:"რუკაზე ნახვა", send:"გაგზავნა WhatsApp-ში", q4:"სახელი",demo:"სინათლის სახლი ორიონი საქართველო · სანათები ვენიდან",
+ hK:"სინათლის სახლი ორიონი · თბილისი და ბათუმი", h1:"ავსტრიული სანათები, რომლებიც სახლს საუკეთესო შუქზე წარმოაჩენს", lead:"ORION-ის ჭაღები, ბროლის სანათები, LED და გარე განათება. ნახეთ ცოცხლად ჩვენს შოურუმებში თბილისსა და ბათუმში, ყოველდღე 10:30-დან 19:00-მდე.",
+ cta:"კონსულტაციის მოთხოვნა", call:"დარეკვა",
+ cK:"კოლექცია", cH:"სანათები ყველა ოთახისთვის",
+ c1:"ბროლის ჭაღები", c1d:"კლასიკური და თანამედროვე ჭაღები, ბროლითა და Swarovski-ით.",
+ c2:"ჭერის სანათები", c2d:"მრგვალი, კვადრატული და დიმერიანი მოდელები ყოველდღიური სინათლისთვის.",
+ c3:"ჩამოკიდებული სანათები", c3d:"მაგიდის თავზე, სამზარეულოსა და სასადილოსთვის.",
+ c4:"LED განათება", c4d:"ენერგოეფექტური სანათები, LED ზოლები და პროფილები.",
+ c5:"კედლის, იატაკისა და მაგიდის ლამპები", c5d:"აქცენტები და რბილი სინათლე საძინებლისა და მისაღებისთვის.",
+ c6:"გარე განათება", c6d:"ეზოს, ბილიკის, ტერასისა და კედლის სანათები.",
+ sK:"ORION", sH:"სანათების მანუფაქტურა ვენიდან", s1:"ORION ოთხი თაობის საოჯახო კომპანიაა ვენაში. კოლექცია „Design by ORION“ ისტორიულ მოდელებს ეყრდნობა და ავსტრიულ ხელოსნობას თანამედროვე ტექნოლოგიებთან აერთიანებს.", s2:"ORION სპეციალიზდება დიდ სანათებსა და მასშტაბურ განათების პროექტებზე: სახლებისთვის, ოფისებისთვის, რესტორნებისა და სასტუმროებისთვის.",
+ f1:"ვენა", f1d:"საკუთარი მანუფაქტურა", f2:"4 თაობა", f2d:"საოჯახო ბიზნესი", f3:"Design by ORION", f3d:"ისტორიული მოდელებით შექმნილი კოლექცია",
+ pK:"პროექტები", pH:"რესტორნები, სასტუმროები და დიდი სივრცეები", p1:"დიდი ჭაღი ან მთელი სივრცის განათება? მოგვწერეთ სივრცის შესახებ და დაგეხმარებით მოდელების შერჩევაში.", p2:"ORION-ის სანათებით არის განათებული თბილისის რესტორანი და სასტუმრო „თავადური“: VELA-ს კლასიკური ჭაღები და KATHARINA-ს სერიის 24-კარატიანი მოოქროვილი თითბრის ჭაღები.",
+ rK:"რჩევები", rH:"რა სინათლე სჭირდება თითოეულ ოთახს", r1:"მისაღები და სასადილო", r1d:"ჩამოკიდებული სანათი მაგიდის თავზე, დიმერიანი ჭერის სანათი, კედლის აქცენტები.", r2:"საძინებელი", r2d:"რბილი მაგიდისა და კედლის ლამპები.", r3:"სამზარეულო", r3d:"კაშკაშა ჩამოკიდებული სანათები და სპოტები სამუშაო ზედაპირისთვის.", r4:"აბაზანა", r4d:"წყლისგან დაცული სარკისა და კედლის სანათები.",
+ bK:"კონსულტაცია", bH:"მოგვწერეთ, რას ეძებთ", bLead:"აირჩიეთ, რა გაინტერესებთ, რომელი სივრცისთვის და როდის გსურთ შოურუმში მოსვლა. WhatsApp-ში მზა შეტყობინება გაიხსნება.",
+ q1:"რა გაინტერესებთ?", q2:"რომელი სივრცისთვის?", q3:"როდის მოხვალთ?",
+ what:["ჭაღი","ჭერის სანათი","LED","გარე განათება"], ppl:["სახლი","ოფისი","რესტორანი / სასტუმრო"], when:["დღეს","ამ კვირაში","ჯერ მხოლოდ კონსულტაცია"],
+ msg:(a,b,c,n)=>`გამარჯობა! მაინტერესებს: ${a.toLowerCase()}. სივრცე: ${b.toLowerCase()}. ${c}.${n?" სახელი: "+n+".":""}`,
+ shK:"შოურუმები", shH:"ნახეთ სანათები ცოცხლად", t1:"თბილისი", t1a:"აკაკი ბელიაშვილის ქ. 169", t1h:"ყოველდღე 10:30–19:00", t2:"ბათუმი", t2a:"ნიკო ფიროსმანის ქ. 18ა", map:"რუკაზე ნახვა →",
+ addr:"აკაკი ბელიაშვილის ქ. 169, თბილისი", foot:"© სინათლის სახლი ორიონი საქართველო"},
+en:{days:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], closed:"Closed", allday:"Open 24 hours",visitH:"When and where", addrK:"Address", phoneK:"Phone", map:"Open in Maps", send:"Send on WhatsApp", q4:"Name",demo:"Light House Orion Georgia · lights from Vienna",
+ hK:"Light House Orion · Tbilisi & Batumi", h1:"Austrian lights that show your home in its best light", lead:"ORION chandeliers, crystal lights, LED and outdoor lighting. See them in person at our showrooms in Tbilisi and Batumi, every day 10:30–19:00.",
+ cta:"Request a consultation", call:"Call",
+ cK:"Collection", cH:"Lighting for every room",
+ c1:"Crystal chandeliers", c1d:"Classic and modern chandeliers, with crystal and Swarovski.",
+ c2:"Ceiling lights", c2d:"Round, square and dimmable models for everyday light.",
+ c3:"Pendant lights", c3d:"Above the table, in the kitchen and dining room.",
+ c4:"LED lighting", c4d:"Energy-efficient lights, LED strips and profiles.",
+ c5:"Wall, floor & table lamps", c5d:"Accents and soft light for bedrooms and living rooms.",
+ c6:"Outdoor lighting", c6d:"Garden, path, terrace and outdoor wall lights.",
+ sK:"ORION", sH:"A Viennese lighting manufactory", s1:"ORION is a fourth-generation family business in Vienna. Its “Design by ORION” collection is based on historical models and combines Austrian craftsmanship with modern technology.", s2:"ORION specialises in large-scale luminaires and extensive lighting projects: for homes, offices, restaurants and hotels.",
+ f1:"Vienna", f1d:"Own manufactory", f2:"4 generations", f2d:"Family business", f3:"Design by ORION", f3d:"A collection based on historical models",
+ pK:"Projects", pH:"Restaurants, hotels and large spaces", p1:"Need a large chandelier or lighting for a whole space? Tell us about it and we'll help you choose the right models.", p2:"Tavaduri restaurant and hotel in Tbilisi is lit by ORION: classic VELA chandeliers and brass KATHARINA chandeliers with 24-carat gold plating.",
+ rK:"Tips", rH:"What light each room needs", r1:"Living & dining", r1d:"A pendant above the table, dimmable ceiling light, wall accents.", r2:"Bedroom", r2d:"Soft table and wall lamps.", r3:"Kitchen", r3d:"Bright pendants and spotlights for the worktop.", r4:"Bathroom", r4d:"Water-protected mirror and wall lights.",
+ bK:"Consultation", bH:"Tell us what you're looking for", bLead:"Choose what interests you, for which space, and when you'd like to visit. A ready message opens in WhatsApp.",
+ q1:"What are you looking for?", q2:"For which space?", q3:"When will you visit?",
+ what:["Chandelier","Ceiling light","LED","Outdoor lighting"], ppl:["Home","Office","Restaurant / hotel"], when:["Today","This week","Just a consultation first"],
+ msg:(a,b,c,n)=>`Hello! I'm interested in: ${a.toLowerCase()}. Space: ${b.toLowerCase()}. ${c}.${n?" Name: "+n+".":""}`,
+ shK:"Showrooms", shH:"See the lights in person", t1:"Tbilisi", t1a:"169 Akaki Beliashvili St", t1h:"Daily 10:30–19:00", t2:"Batumi", t2a:"18a Niko Pirosmani St", map:"View on map →",
+ addr:"169 Akaki Beliashvili St, Tbilisi", foot:"© Light House Orion Georgia"},
+ru:{days:["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"], closed:"Выходной", allday:"Круглосуточно",visitH:"Когда и где", addrK:"Адрес", phoneK:"Телефон", map:"Открыть на карте", send:"Отправить в WhatsApp", q4:"Имя",demo:"Light House Orion Georgia · светильники из Вены",
+ hK:"Light House Orion · Тбилиси и Батуми", h1:"Австрийские светильники, в свете которых ваш дом выглядит лучше всего", lead:"Люстры ORION, хрустальные светильники, LED и уличное освещение. Приходите посмотреть вживую в наши шоурумы в Тбилиси и Батуми, ежедневно 10:30–19:00.",
+ cta:"Запросить консультацию", call:"Позвонить",
+ cK:"Коллекция", cH:"Свет для каждой комнаты",
+ c1:"Хрустальные люстры", c1d:"Классические и современные люстры с хрусталём и Swarovski.",
+ c2:"Потолочные светильники", c2d:"Круглые, квадратные и диммируемые модели.",
+ c3:"Подвесные светильники", c3d:"Над столом, на кухне и в столовой.",
+ c4:"LED-освещение", c4d:"Энергоэффективные светильники, LED-ленты и профили.",
+ c5:"Настенные, напольные и настольные лампы", c5d:"Акценты и мягкий свет для спальни и гостиной.",
+ c6:"Уличное освещение", c6d:"Для сада, дорожек, террасы и фасада.",
+ sK:"ORION", sH:"Венская светотехническая мануфактура", s1:"ORION — семейная компания в четвёртом поколении из Вены. Коллекция «Design by ORION» основана на исторических моделях и сочетает австрийское ремесло с современными технологиями.", s2:"ORION специализируется на крупных светильниках и масштабных проектах освещения: для домов, офисов, ресторанов и отелей.",
+ f1:"Вена", f1d:"Собственная мануфактура", f2:"4 поколения", f2d:"Семейный бизнес", f3:"Design by ORION", f3d:"Коллекция по историческим моделям",
+ pK:"Проекты", pH:"Рестораны, отели и большие пространства", p1:"Нужна большая люстра или освещение всего помещения? Расскажите о пространстве, и мы поможем подобрать модели.", p2:"Ресторан и отель «Тавадури» в Тбилиси освещены ORION: классические люстры VELA и латунные люстры KATHARINA с позолотой в 24 карата.",
+ rK:"Советы", rH:"Какой свет нужен каждой комнате", r1:"Гостиная и столовая", r1d:"Подвес над столом, диммируемый потолочный свет, настенные акценты.", r2:"Спальня", r2d:"Мягкие настольные и настенные лампы.", r3:"Кухня", r3d:"Яркие подвесы и споты над рабочей поверхностью.", r4:"Ванная", r4d:"Влагозащищённые светильники для зеркала и стен.",
+ bK:"Консультация", bH:"Напишите, что вы ищете", bLead:"Выберите, что интересует, для какого пространства и когда хотите прийти. В WhatsApp откроется готовое сообщение.",
+ q1:"Что ищете?", q2:"Для какого пространства?", q3:"Когда придёте?",
+ what:["Люстра","Потолочный свет","LED","Уличный свет"], ppl:["Дом","Офис","Ресторан / отель"], when:["Сегодня","На этой неделе","Сначала консультация"],
+ msg:(a,b,c,n)=>`Здравствуйте! Интересует: ${a.toLowerCase()}. Пространство: ${b.toLowerCase()}. ${c}.${n?" Имя: "+n+".":""}`,
+ shK:"Шоурумы", shH:"Посмотрите светильники вживую", t1:"Тбилиси", t1a:"ул. Акакия Белиашвили, 169", t1h:"Ежедневно 10:30–19:00", t2:"Батуми", t2a:"ул. Нико Пиросмани, 18а", map:"На карте →",
+ addr:"ул. Акакия Белиашвили, 169, Тбилиси", foot:"© Light House Orion Georgia"}};
+const HOURS = ["10:30\u201319:00", "10:30\u201319:00", "10:30\u201319:00", "10:30\u201319:00", "10:30\u201319:00", "10:30\u201319:00", "10:30\u201319:00"];
+const GROUPS = ["what", "ppl", "when"];
+let L = "ka"; const SEL = {};
+function chips(id, items) {
+  const box = document.getElementById(id); if (!box) return;
+  if (SEL[id] === undefined) SEL[id] = 0;
+  box.innerHTML = items.map((t, i) => `<label><input type="radio" name="${id}" value="${i}" ${i === SEL[id] ? "checked" : ""}><span>${t}</span></label>`).join("");
+  box.querySelectorAll("input").forEach(inp => inp.addEventListener("change", () => { SEL[id] = +inp.value; update(); }));
+}
+function update() {
+  const t = T[L]; const go = document.getElementById("go"); if (!go) return;
+  const vals = GROUPS.map(g => t[g][SEL[g] || 0]);
+  const extra = document.getElementById("nm") ? document.getElementById("nm").value.trim() : "";
+  const text = t.msg(...vals, extra);
+  document.getElementById("pv").textContent = text;
+  go.href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text);
+}
+function setLang(l) {
+  L = l; const t = T[l]; document.documentElement.lang = l;
+  document.querySelectorAll("[data-i]").forEach(el => { const v = t[el.dataset.i]; if (typeof v === "string") el.textContent = v; });
+  GROUPS.forEach(g => chips(g, t[g]));
+  const today = (new Date().getDay() + 6) % 7;
+  const hb = document.getElementById("hours");
+  if (hb) hb.innerHTML = t.days.map((d, i) => `<tr class="${HOURS[i] ? "" : "closed"} ${i === today ? "today" : ""}"><td>${d}</td><td>${HOURS[i] === "24" ? t.allday : (HOURS[i] || t.closed)}</td></tr>`).join("");
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+  if (window.extra) window.extra(t, l);
+  update();
+}
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));
+const nm = document.getElementById("nm"); if (nm) nm.addEventListener("input", update);
+
+setLang("ka");
+</script>
+<script data-goatcounter="https://vitrinastudio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
